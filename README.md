@@ -2,6 +2,12 @@
 
 WordPress PHP library for plugin updates from **GitHub releases**: uses the latest release tag as the version and the release ZIP as the package.
 
+[![Latest version](https://img.shields.io/packagist/v/ernilambar/gitvise?style=flat&logo=packagist&label=version&color=007ec6)](https://packagist.org/packages/ernilambar/gitvise)
+[![CI](https://img.shields.io/github/actions/workflow/status/ernilambar/gitvise/test.yml?branch=main&style=flat&logo=github&label=CI)](https://github.com/ernilambar/gitvise/actions/workflows/test.yml)
+[![PHP 7.4 or later](https://img.shields.io/packagist/php-v/ernilambar/gitvise?style=flat&logo=php&logoColor=white&label=PHP&color=777BB4)](composer.json)
+[![WordPress 6.0 or later](https://img.shields.io/badge/WordPress-6.0%2B-21759B?style=flat&logo=wordpress&logoColor=white)](https://wordpress.org/)
+[![License](https://img.shields.io/github/license/ernilambar/gitvise?style=flat&label=License&color=007ec6)](LICENSE)
+
 **Requirements:** PHP 7.4+, WordPress 6.0+
 
 ---
