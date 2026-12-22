@@ -148,6 +148,26 @@ class UpdaterTest extends TestCase {
 	/**
 	 * @test
 	 */
+	public function check_update_skips_a_transient_that_only_checks_other_plugins() {
+		$GLOBALS['wp_remote_get_response'] = $this->make_release_response(
+			'v2.0.0',
+			array( $this->zip_asset( 'my-plugin-2.0.0.zip' ) )
+		);
+
+		$updater   = new Updater( $this->repo_slug, $this->plugin_file );
+		$transient = (object) array(
+			'checked'  => array( 'other/other.php' => '1.0.0' ),
+			'response' => array(),
+		);
+
+		$result = $updater->check_update( $transient );
+
+		$this->assertSame( array(), $result->response );
+	}
+
+	/**
+	 * @test
+	 */
 	public function check_update_returns_transient_unchanged_on_wp_error() {
 		$GLOBALS['wp_remote_get_response'] = new WP_Error();
 
