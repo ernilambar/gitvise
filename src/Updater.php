@@ -336,15 +336,12 @@ if ( ! class_exists( \Nilambar\Gitvise\Updater::class ) ) {
 		 * @return object Possibly modified transient object.
 		 */
 		public function check_update( $transient ) {
-			if ( empty( $transient->checked ) ) {
+			if ( ! isset( $transient->checked[ $this->plugin_slug ] ) ) {
 				return $transient;
 			}
 
-			$installed_version = isset( $transient->checked[ $this->plugin_slug ] )
-			? $transient->checked[ $this->plugin_slug ]
-			: '';
-
-			$release = $this->get_release_data();
+			$installed_version = $transient->checked[ $this->plugin_slug ];
+			$release           = $this->get_release_data();
 
 			if ( false === $release ) {
 				return $transient;
